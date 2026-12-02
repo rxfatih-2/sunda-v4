@@ -38,7 +38,7 @@ a.map{display:inline-block;margin-top:10px;font-weight:600;text-underline-offset
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}[data-r]{opacity:1;transform:none}}
 
 :root{--bg:#0d0d0c;--ink:#ebe6da;--accent:#d23a22;--onaccent:#fff;--card:#171715;--cb:0;--mute:#8d887c;--line:#2b2a27;--fh:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--fb:'Instrument Sans',system-ui,sans-serif;--hw:900;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-body{font-size:17px}
+body{font-size:17px;padding-bottom:84px}
 .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;background-image:var(--grain);opacity:.09;animation:gr .9s steps(6) infinite}
 @keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -57,7 +57,7 @@ body.open .cv{opacity:0;pointer-events:none}
 .cv button{padding:15px 34px;background:var(--accent);color:#fff;font-size:1.05rem;letter-spacing:.04em;transition:transform .2s,background .2s}
 .cv button:hover{transform:translateX(8px);background:#ef4a2e}
 /* tombol musik melayang */
-#bgm-btn{position:fixed;right:20px;bottom:20px;z-index:80;width:48px;height:48px;background:var(--accent);color:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #0009;display:grid;place-items:center;transition:transform .2s,background .2s,opacity .35s;opacity:0;pointer-events:none}
+#bgm-btn{position:fixed;right:18px;bottom:18px;z-index:80;width:46px;height:46px;background:var(--accent);color:#fff;border:1px solid #f2b4a855;box-shadow:0 8px 24px #000a;display:grid;place-items:center;transition:transform .2s,background .2s,opacity .35s;opacity:0;pointer-events:none}
 body.open #bgm-btn{opacity:1;pointer-events:auto}
 #bgm-btn:hover{transform:translateY(-2px);background:#ef4a2e}
 #bgm-btn.playing svg{animation:spin 6s linear infinite}
@@ -96,13 +96,13 @@ body.open .amp{transform:scale(1)}
 .row time{font:900 clamp(2.4rem,9vw,4.6rem)/1 var(--fh)}
 .row h3{font-size:clamp(1.6rem,5vw,2.4rem);text-transform:uppercase}
 .row p{color:var(--mute);margin-top:4px;transition:color .35s}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,18px)}
-.tri .pxw{aspect-ratio:3/4;background:#1b1b19}
-.tri .px{background-image:url(foto.jpg);background-repeat:no-repeat}
-.tri .a .px{background-size:300% auto;background-position:2% 92%}
-.tri .b .px{background-size:210% auto;background-position:80% 90%}
-.tri .c .px{background-size:210% auto;background-position:72% 6%}
-.tri .pxw:nth-child(2){margin-top:clamp(18px,6vw,64px)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);align-items:start}
+.tri .pxw{aspect-ratio:3/4;background:#1b1b19;overflow:hidden}
+.tri .px{position:relative;inset:0;width:100%;height:100%;background-image:url(foto.jpg);background-repeat:no-repeat;background-size:cover}
+.tri .a .px{background-size:240% auto;background-position:22% 52%}
+.tri .b .px{background-size:175% auto;background-position:52% 28%}
+.tri .c .px{background-size:240% auto;background-position:76% 18%}
+.tri .pxw:nth-child(2){margin-top:clamp(14px,4vw,44px)}
 form{max-width:640px}
 input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--mute);padding:14px 2px}
 select option{background:#171715;color:#ebe6da}
@@ -115,7 +115,7 @@ footer{padding:60px 22px 90px;text-align:center;font:900 clamp(2.2rem,8vw,4.4rem
 <div class="grain" aria-hidden="true"></div>
 
 <!-- Audio Backsound (ganti src="musik.mp3" dengan nama file lagu Anda) -->
-<audio id="bgm" src="ssstik.io_1796202190491.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <button id="bgm-btn" type="button" aria-label="Putar atau jeda musik" title="Putar / Jeda Musik">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9 18V5l12-2v13"></path>
@@ -129,7 +129,7 @@ footer{padding:60px 22px 90px;text-align:center;font:900 clamp(2.2rem,8vw,4.4rem
 <p class="to">Untuk <b data-tamu>Tamu Undangan</b></p><button id="open" type="button">Buka undangan</button></div></div>
 
 <header class="hero">
- <div class="hphoto"><div class="pxw" style="height:100%"><div class="px" data-px=".05"><img src="foto.jpg" alt="Raka dan Laras di depan bangunan tua bersama motor sport" width="896" height="1200"></div></div></div>
+ <div class="hphoto"><div class="pxw" style="height:100%"><div class="px" data-px=".05"><img src="foto.jpg" alt="Raka dan Laras berbusana adat Sunda di taman" width="1251" height="832"></div></div></div>
  <h1 class="big" aria-label="Raka dan Laras"><span aria-hidden="true">Raka</span><i class="amp" aria-hidden="true" style="font-style:normal">&amp;</i><span aria-hidden="true">Laras</span></h1>
  <div class="hmeta"><span>Kepada: <b data-tamu>Tamu Undangan</b></span><span>Sabtu, 20 Desember 2026</span></div>
 </header>
@@ -152,9 +152,9 @@ footer{padding:60px 22px 90px;text-align:center;font:900 clamp(2.2rem,8vw,4.4rem
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="tri">
- <div class="pxw a" data-r><div class="px" data-px=".06"></div></div>
- <div class="pxw b" data-r style="--d:.12s"><div class="px" data-px=".1"></div></div>
- <div class="pxw c" data-r style="--d:.24s"><div class="px" data-px=".06"></div></div>
+ <div class="pxw a" data-r><div class="px" data-px=".04"></div></div>
+ <div class="pxw b" data-r style="--d:.12s"><div class="px" data-px=".06"></div></div>
+ <div class="pxw c" data-r style="--d:.24s"><div class="px" data-px=".04"></div></div>
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><h2 data-r>Konfirmasi</h2><form id="rsvp" data-r><input name="nama" placeholder="Nama kamu" required autocomplete="name"><select name="hadir" aria-label="Kehadiran"><option>Insya Allah hadir</option><option>Belum bisa hadir</option></select><input name="jumlah" type="number" min="1" max="5" value="1" aria-label="Jumlah tamu"><textarea name="ucapan" rows="3" placeholder="Ucapan dan doa"></textarea><button type="submit" class="btn">Kirim lewat WhatsApp</button></form></div></section>
